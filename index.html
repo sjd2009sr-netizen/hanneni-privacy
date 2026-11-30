@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Safa / Hanneni (حنني)</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --hero: #e4efe8;
+      --text: #19211d;
+      --muted: #526158;
+      --primary: #2e6b4e;
+      --border: #dce5df;
+      --warn-bg: #fff4e5;
+      --warn-text: #7a4700;
+      --future-bg: #edf1f8;
+      --future-text: #2a4573;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111613;
+        --card: #19201c;
+        --hero: #1d2e25;
+        --text: #edf3ef;
+        --muted: #a6b5ac;
+        --primary: #7bc49d;
+        --border: #2a352f;
+        --warn-bg: #33240f;
+        --warn-text: #ffd08a;
+        --future-bg: #1d2738;
+        --future-text: #aec9f7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      background: var(--hero);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text); }
+    .card p { margin: 0 0 8px; color: var(--muted); white-space: pre-line; }
+    .card p:last-child { margin-bottom: 0; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-future { background: var(--future-bg); color: var(--future-text); }
+    a { color: var(--primary); }
+    [data-lang="ar"] { display: none; }
+    html[lang="ar"] [data-lang="en"] { display: none; }
+    html[lang="ar"] [data-lang="ar"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <strong>Safa / Hanneni (حنني)</strong>
+      <button class="lang-btn" id="langToggle" type="button">العربية</button>
+    </div>
+
+    <!-- ENGLISH (LTR) -->
+    <main data-lang="en">
+      <section class="hero">
+        <h1>Privacy Policy — Safa / Hanneni (حنني)</h1>
+        <p class="meta">Effective date: November 30, 2026 &bull; Android Package ID: <code>com.sjd1hanneni.lnc</code> &bull; Version 1.4.0</p>
+        <p><strong>Honest Overview:</strong> This Privacy Policy explains how Safa (Hanneni) collects, stores, and processes your data based on the features actually implemented in the app. We do not sell your data or run third-party ad trackers, and we do not claim protections—such as end-to-end encryption or automatic message deletion—that are not currently built.</p>
+      </section>
+
+      <article class="card">
+        <h2>1. Account Creation &amp; Google Authentication</h2>
+        <p>Safa (Hanneni) uses Firebase Authentication with Google Sign-In via Android Credential Manager. No phone number or SMS verification is required. Firebase Authentication receives your Google account identifier and email address and assigns a unique Account ID (UID). Your email address is not shown on your public profile; it is used for sign-in and internal administrator verification checks. Your optional app password is stored in a private owner-only Firestore document as a salted PBKDF2-HMAC-SHA256 hash—never in plaintext.</p>
+      </article>
+
+      <article class="card">
+        <h2>2. Usernames, Display Names, Profile Pictures &amp; Bios</h2>
+        <p>Your Cloud Firestore profile stores your unique username, display name, optional bio, verification status, privacy preferences, and cropped profile picture (square JPEG up to 512&times;512 pixels). Your username, display name, and approved verification badge are visible to authenticated users for discovery. You control who sees your profile photo and bio (Everyone, Friends Only, or Nobody) in Settings.</p>
+      </article>
+
+      <article class="card">
+        <h2>3. Friend Requests &amp; Friends Lists</h2>
+        <p>Friend requests and accepted friendships are stored in Cloud Firestore and restricted by security rules to the involved participants. You can restrict who can send you friend requests (Everyone or Nobody) in Account &amp; Privacy settings.</p>
+      </article>
+
+      <article class="card">
+        <h2>4. Private Messages &amp; Storage</h2>
+        <span class="badge badge-warn">Important Honesty Notice</span>
+        <p>Private one-to-one messages, read receipts, timestamps, and conversation summaries are stored in Cloud Firestore and restricted by Firestore Security Rules to the two conversation participants.
+
+Messages are NOT currently end-to-end encrypted (E2EE). Data is encrypted in transit over HTTPS/TLS and stored on Google Cloud / Firebase Firestore using Google Cloud's standard server-side encryption at rest. Authorized Firebase project administrators with database console access could technically inspect stored records. Deleting a message you sent marks it deleted and clears its content in Firestore.</p>
+      </article>
+
+      <article class="card">
+        <h2>5. Original-Quality Image Sharing</h2>
+        <p>Images are picked via Android's zero-permission Photo Picker. Original bytes are split into 512 KB chunks with SHA-256 verification and stored in Cloud Firestore restricted to the sender and recipient, alongside a preview thumbnail. Downloaded originals are cached in app-private storage and saved to your gallery (Pictures/Hanneni) only when you choose to save them.</p>
+      </article>
+
+      <article class="card">
+        <h2>6. Video Sharing</h2>
+        <p>Videos selected via Android's Photo Picker (up to 100 MB) are uploaded in original quality in 512 KB chunks with SHA-256 verification in Cloud Firestore restricted to sender and recipient, cached locally for playback, and saved to Movies/Hanneni only on demand.</p>
+      </article>
+
+      <article class="card">
+        <h2>7. Voice Messages</h2>
+        <p>Voice messages use microphone permission (RECORD_AUDIO), record locally as M4A/AAC, and upload to participant-only Cloud Firestore media chunks only when sent. Discarded recordings are deleted locally without uploading.</p>
+      </article>
+
+      <article class="card">
+        <h2>8. Audio Calls &amp; Video Calls</h2>
+        <span class="badge badge-warn">Important Honesty Notice</span>
+        <p>Currently implemented: One-to-one live voice (audio) calls via WebRTC, with signaling (SDP/ICE/state) coordinated through participant-only Cloud Firestore documents and DTLS-SRTP media transport encryption (using Google STUN and an optional TURN relay if configured).
+
+Not currently implemented: Live video calling is NOT implemented in this version (only voice calls and video file sharing in chats are active).</p>
+      </article>
+
+      <article class="card">
+        <h2>9. Call History, Missed Calls &amp; Durations</h2>
+        <p>Each call creates a Firestore record storing caller/recipient UIDs, call status (answered, missed, declined, canceled, ended), timestamps, and duration in seconds, reflected in the Calls tab and chat history. Deleting entries from the Calls tab hides them only for your account without removing the other participant's history.</p>
+      </article>
+
+      <article class="card">
+        <h2>10. Online Status &amp; Last-Seen Information</h2>
+        <p>Active presence (isOnline and lastActiveAt) is stored in Cloud Firestore while you use the app. You can independently restrict visibility of Online Status and Last Seen to Everyone, Friends Only, or Nobody.</p>
+      </article>
+
+      <article class="card">
+        <h2>11. Verified Account Requests &amp; Review Process</h2>
+        <p>Optional verification requests store your Account ID, username, display name, submission date, and optional note in Cloud Firestore (no phone number is collected). Requests are reviewed manually by the authorized administrator and may also be forwarded to <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a> if an email relay webhook is configured. Only the authorized administrator can approve or reject verification badges.</p>
+      </article>
+
+      <article class="card">
+        <h2>12. Blocking &amp; Reporting Users</h2>
+        <p>Blocks are stored in Cloud Firestore to stop messaging and calling between the accounts. Moderation reports store reporter UID, reported UID, reason, and timestamp for administrative review.</p>
+      </article>
+
+      <article class="card">
+        <h2>13. Notifications &amp; Notification Data</h2>
+        <span class="badge badge-warn">Important Honesty Notice</span>
+        <p>Local Android notifications (using optional POST_NOTIFICATIONS permission on Android 13+) alert you to messages, incoming voice calls, and verification updates while the app is active. Notification preferences, muted chats, and per-friend overrides are stored locally in Android DataStore. Background server push notifications via Firebase Cloud Messaging (FCM) are NOT currently configured.</p>
+      </article>
+
+      <article class="card">
+        <h2>14. Local Security, App Lock &amp; Active Sessions</h2>
+        <p>Optional App Lock PINs are stored locally as salted PBKDF2-HMAC-SHA256 hashes in Android DataStore. Optional fingerprint unlock uses Android's native Biometric API and never accesses your biometric templates. Active device sessions (device name, platform, version, timestamps) are stored in an owner-only Firestore subcollection so you can view and revoke other devices.</p>
+      </article>
+
+      <article class="card">
+        <h2>15. Firebase &amp; Third-Party Infrastructure</h2>
+        <p>Safa (Hanneni) uses Google Firebase Authentication, Google Cloud Firestore, Android Credential Manager, WebRTC with Google STUN servers (and optional TURN relay), and an optional verification email webhook if configured. We do not use third-party advertising networks or sell personal data.</p>
+      </article>
+
+      <article class="card">
+        <h2>16. Data Security, Access Restrictions &amp; Retention</h2>
+        <span class="badge badge-warn">Important Honesty Notice</span>
+        <p>Cloud Firestore Security Rules restrict access to authenticated owners, conversation/call participants, and authorized administrators. Cloud data is NOT automatically deleted after a fixed timer and remains stored until deleted. Local cached media can be cleared anytime in Settings without removing cloud messages or gallery files. To request complete cloud account deletion, email <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a> with your username and Account ID.</p>
+      </article>
+
+      <article class="card">
+        <h2>17. Your Privacy Rights &amp; Controls</h2>
+        <p>You can edit profile info, adjust audience privacy controls, toggle read receipts, mute chats or customize friend notifications, block users, delete messages you sent, clear cached media, enable PIN/biometric lock, revoke active sessions, sign out, or email <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a> for access, correction, or full account deletion.</p>
+      </article>
+
+      <article class="card">
+        <h2>18. Potential Future Features (Not Currently Implemented)</h2>
+        <span class="badge badge-future">Not Yet Implemented (Future Only)</span>
+        <p>The following features are NOT currently implemented and are NOT claimed today, though they may be considered in future updates: end-to-end encryption (E2EE), live video calling, FCM background push notifications, automatic disappearing messages or timed auto-deletion, and automated self-service full account erasure. This policy will be updated before or when any such feature launches.</p>
+      </article>
+
+      <article class="card">
+        <h2>Contact for Privacy Inquiries</h2>
+        <p>Email: <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a><br/>Application: Safa / Hanneni (حنني) &mdash; Package ID: <code>com.sjd1hanneni.lnc</code></p>
+      </article>
+    </main>
+
+    <!-- ARABIC (RTL) -->
+    <main data-lang="ar">
+      <section class="hero">
+        <h1>سياسة الخصوصية — صفا / حنني (Safa / Hanneni)</h1>
+        <p class="meta">تاريخ السريان: 30 نوفمبر 2026 &bull; معرّف الحزمة: <code>com.sjd1hanneni.lnc</code> &bull; الإصدار 1.4.0</p>
+        <p><strong>ملخص صادق وشفاف:</strong> توضح سياسة الخصوصية هذه بدقة كيفية جمع وتخزين ومعالجة بياناتك في تطبيق صفا (حنني) بناءً على الميزات المُنفّذة فعلياً. نحن لا نبيع بياناتك ولا نستخدم أدوات تتبع إعلانية، ولا ندّعي وجود حمايات غير مطبّقة حالياً مثل التشفير التام بين الطرفين أو الحذف التلقائي للرسائل.</p>
+      </section>
+
+      <article class="card">
+        <h2>1. إنشاء الحساب والمصادقة عبر Google</h2>
+        <p>يستخدم تطبيق صفا (حنني) خدمة Firebase Authentication مع تسجيل الدخول بحساب Google عبر Android Credential Manager دون طلب رقم هاتف أو تحقق عبر الرسائل النصية. تستلم Firebase Authentication معرّف حساب Google والبريد الإلكتروني وتنشئ معرّف حساب فريداً (UID). لا يُعرض بريدك الإلكتروني على ملفك العام للآخرين. وتُحفظ كلمة مرور التطبيق الاختيارية في مستند أمني خاص بك فقط داخل Firestore على شكل تجزئة مملّحة PBKDF2-HMAC-SHA256 ولا تُخزّن كنص واضح أبداً.</p>
+      </article>
+
+      <article class="card">
+        <h2>2. أسماء المستخدمين، أسماء العرض، الصور الشخصية والنبذة</h2>
+        <p>يخزّن ملفك الشخصي في Cloud Firestore اسم المستخدم الفريد، اسم العرض، النبذة الاختيارية، حالة التوثيق، إعدادات الخصوصية، وصورتك الشخصية المقصوصة (JPEG مربّعة حتى 512&times;512 بكسل). ويمكنك التحكم فيمن يرى صورتك الشخصية ونبذتك (الجميع، الأصدقاء فقط، أو لا أحد) من الإعدادات.</p>
+      </article>
+
+      <article class="card">
+        <h2>3. طلبات الصداقة وقائمة الأصدقاء</h2>
+        <p>تُخزّن طلبات الصداقة والصداقات المقبولة في Cloud Firestore وتقتصر قراءتها على الأطراف المعنيين فقط عبر قواعد الأمان. ويمكنك التحكم فيمن يمكنه إرسال طلبات صداقة لك (الجميع أو لا أحد).</p>
+      </article>
+
+      <article class="card">
+        <h2>4. الرسائل الخاصة وتخزينها</h2>
+        <span class="badge badge-warn">تنويه شفافية مهم</span>
+        <p>تُخزّن الرسائل الخاصة ومؤشرات القراءة وملخصات المحادثات في Cloud Firestore بحيث تقتصر القراءة والإرسال على طرفي المحادثة فقط عبر قواعد أمان Firestore.
+
+إفصاح صادق: الرسائل غير مشفّرة حالياً بتشفير تام بين الطرفين (E2EE). تُنقل البيانات عبر HTTPS/TLS وتُحفظ على بنية Google Cloud / Firebase Firestore بالتشفير القياسي للخوادم أثناء التخزين، مما يعني أن مديري مشروع Firebase المصرح لهم بالوصول إلى قاعدة البيانات يمكنهم تقنياً الاطلاع على السجلات. حذف رسالة أرسلتها يزيل محتواها في Firestore.</p>
+      </article>
+
+      <article class="card">
+        <h2>5. مشاركة الصور بالجودة الأصلية</h2>
+        <p>تُختار الصور عبر منتقي الصور في أندرويد دون أذونات تخزين واسعة، وتُرفع بياناتها الأصلية في أجزاء بحجم 512 كيلوبايت مع تحقق SHA-256 داخل Cloud Firestore للمرسل والمستلم فقط، مع صورة مصغّرة للعرض السريع. وتُحفظ الصور المنزّلة مؤقتاً داخل ذاكرة التطبيق ولا تُنقل إلى معرض الجهاز (Pictures/Hanneni) إلا عند اختيار الحفظ.</p>
+      </article>
+
+      <article class="card">
+        <h2>6. مشاركة مقاطع الفيديو</h2>
+        <p>تُرفع مقاطع الفيديو (حتى 100 ميغابايت) بجودتها الأصلية في أجزاء بحجم 512 كيلوبايت مع تحقق SHA-256 داخل Cloud Firestore للمرسل والمستلم فقط، وتُخزّن مؤقتاً للتشغيل ويمكن حفظها في Movies/Hanneni عند الطلب.</p>
+      </article>
+
+      <article class="card">
+        <h2>7. الرسائل الصوتية</h2>
+        <p>تستخدم الرسائل الصوتية إذن الميكروفون (RECORD_AUDIO) لتسجيل الصوت بصيغة M4A/AAC ورفعه عند الإرسال إلى أجزاء الوسائط المقتصرة على الطرفين في Cloud Firestore. وتُحذف التسجيلات الملغاة محلياً دون رفعها.</p>
+      </article>
+
+      <article class="card">
+        <h2>8. المكالمات الصوتية ومكالمات الفيديو</h2>
+        <span class="badge badge-warn">تنويه شفافية مهم</span>
+        <p>المُنفّذ حالياً: مكالمات صوتية مباشرة عبر WebRTC مع تبادل إشارات الاتصال عبر Cloud Firestore للطرفين فقط وتشفير تدفق الصوت عبر DTLS-SRTP (باستخدام Google STUN وخادم TURN اختياري عند إعداده).
+
+غير مُنفّذ حالياً: مكالمات الفيديو المباشرة غير متوفرة في هذا الإصدار (المتاح هو المكالمات الصوتية المباشرة ومشاركة ملفات الفيديو داخل المحادثات).</p>
+      </article>
+
+      <article class="card">
+        <h2>9. سجل المكالمات، المكالمات الفائتة والمدد</h2>
+        <p>يُحفظ سجل لكل مكالمة في Cloud Firestore يتضمن معرّفي الطرفين، حالة المكالمة (مُجابة، فائتة، مرفوضة، ملغاة، منتهية)، التوقيت، والمدة بالثواني. حذف سجل المكالمات من تبويب المكالمات يخفيه من حسابك فقط دون التأثير على سجل الطرف الآخر.</p>
+      </article>
+
+      <article class="card">
+        <h2>10. حالة الاتصال وآخر ظهور</h2>
+        <p>يُسجّل التطبيق حالة اتصالك وآخر نشاط لك في Cloud Firestore أثناء الاستخدام، ويمكنك التحكم بشكل مستقل فيمن يرى حالة الاتصال وآخر ظهور (الجميع، الأصدقاء فقط، أو لا أحد).</p>
+      </article>
+
+      <article class="card">
+        <h2>11. طلبات توثيق الحساب وآلية المراجعة</h2>
+        <p>تُحفظ طلبات التوثيق الاختيارية (معرّف الحساب، اسم المستخدم، اسم العرض، تاريخ التقديم، والملاحظة الاختيارية دون أي رقم هاتف) في Cloud Firestore للمراجعة اليدوية من الإدارة، وقد تُرسل أيضاً إلى <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a> في حال إعداد رابط بريد إلكتروني خارجي. الإدارة المصرح لها وحدها تملك صلاحية الموافقة أو الرفض.</p>
+      </article>
+
+      <article class="card">
+        <h2>12. حظر المستخدمين والإبلاغ عنهم</h2>
+        <p>تُخزّن سجلات الحظر في Cloud Firestore لمنع الرسائل والمكالمات بين الحسابين، وتُحفظ البلاغات متضمنة معرّف المبلّغ والمبلّغ عنه والسبب والتوقيت لمراجعة الإدارة.</p>
+      </article>
+
+      <article class="card">
+        <h2>13. الإشعارات وبيانات التنبيهات</h2>
+        <span class="badge badge-warn">تنويه شفافية مهم</span>
+        <p>يعرض التطبيق إشعارات أندرويد محلية (بإذن POST_NOTIFICATIONS الاختياري على أندرويد 13+) أثناء عمل التطبيق. وتُحفظ تفضيلات الإشعارات والمحادثات المكتومة وإعدادات كل صديق محلياً في Android DataStore. إشعارات الدفع السحابية في الخلفية عبر Firebase Cloud Messaging (FCM) غير مُعدّة حالياً.</p>
+      </article>
+
+      <article class="card">
+        <h2>14. الأمان المحلي، قفل التطبيق والجلسات النشطة</h2>
+        <p>يُحفظ رمز قفل PIN محلياً كتجزئة مشفّرة ومملّحة PBKDF2-HMAC-SHA256 داخل Android DataStore، ويستخدم فتح القفل بالبصمة واجهة Android Biometric الرسمية دون الوصول لبيانات البصمة. وتُسجّل الجلسات النشطة في مجموعة فرعية مقتصرة على مالك الحساب في Firestore لتمكينك من إنهاء جلسات الأجهزة الأخرى.</p>
+      </article>
+
+      <article class="card">
+        <h2>15. بنية Firebase وخدمات الطرف الثالث</h2>
+        <p>يعتمد التطبيق على Google Firebase Authentication وGoogle Cloud Firestore وAndroid Credential Manager وWebRTC مع خوادم Google STUN (وخادم TURN اختياري) ورابط بريد إلكتروني اختياري لمراجعة التوثيق. لا نستخدم شبكات إعلانات خارجية ولا نبيع بياناتك.</p>
+      </article>
+
+      <article class="card">
+        <h2>16. أمان البيانات، قيود الوصول والاحتفاظ بالبيانات</h2>
+        <span class="badge badge-warn">تنويه شفافية مهم</span>
+        <p>تقيّد قواعد أمان Cloud Firestore الوصول على الملاك والأطراف المصرح لها والإدارة. لا تُحذف البيانات السحابية تلقائياً بعد مدة زمنية محددة، بل تبقى حتى يتم حذفها. يمكنك مسح الوسائط المؤقتة محلياً من الإعدادات دون حذف رسائلك السحابية. لطلب حذف حسابك وجميع بياناتك السحابية بالكامل، راسل <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a> مع اسم المستخدم ومعرّف الحساب.</p>
+      </article>
+
+      <article class="card">
+        <h2>17. حقوق الخصوصية وأدوات التحكم الخاصة بك</h2>
+        <p>يمكنك تعديل ملفك الشخصي، ضبط إعدادات الخصوصية، إيقاف مؤشرات القراءة، كتم المحادثات، حظر المستخدمين، حذف رسائلك المرسلة، مسح التخزين المؤقت، تفعيل قفل PIN والبصمة، إنهاء الجلسات الأخرى، تسجيل الخروج، أو التواصل عبر <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a> لطلب الوصول أو التصحيح أو الحذف.</p>
+      </article>
+
+      <article class="card">
+        <h2>18. الميزات المستقبلية المحتملة (غير مُنفّذة حالياً)</h2>
+        <span class="badge badge-future">غير مُنفّذ حالياً (ميزات مستقبلية محتملة)</span>
+        <p>الميزات التالية غير مُنفّذة حالياً في هذا الإصدار ولا ندّعي توفرها اليوم، وقد يتم النظر فيها مستقبلاً: التشفير التام بين الطرفين (E2EE)، مكالمات الفيديو المباشرة، إشعارات الدفع السحابية (FCM)، الرسائل ذاتية الاختفاء أو الحذف التلقائي المجدول، والحذف الذاتي التلقائي الكامل للحساب من داخل التطبيق. سيتم تحديث هذه السياسة عند إطلاق أي منها.</p>
+      </article>
+
+      <article class="card">
+        <h2>التواصل لاستفسارات الخصوصية</h2>
+        <p>البريد الإلكتروني: <a href="mailto:sjd2009sr@gmail.com">sjd2009sr@gmail.com</a><br/>التطبيق: صفا / حنني (Safa / Hanneni) &mdash; معرّف الحزمة: <code>com.sjd1hanneni.lnc</code></p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById("langToggle");
+    const html = document.documentElement;
+    function setLang(lang) {
+      html.lang = lang;
+      html.dir = lang === "ar" ? "rtl" : "ltr";
+      btn.textContent = lang === "ar" ? "English" : "العربية";
+    }
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    if (urlLang === "ar" || (urlLang !== "en" && (navigator.language || "").toLowerCase().startsWith("ar"))) {
+      setLang("ar");
+    }
+    btn.addEventListener("click", () => setLang(html.lang === "ar" ? "en" : "ar"));
+  </script>
+</body>
+</html>
